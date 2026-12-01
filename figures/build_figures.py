@@ -80,7 +80,7 @@ def coefficient_figure() -> None:
     values = [scalar, centered, coupled]
     labels = [
         r"Scalar matched branch, scale $\sqrt{N_{\max}J}$",
-        r"Centered or causal branch, scale $\sqrt{\rho}$",
+        r"Finite centered or causal class, scale $\sqrt{\rho}$",
         r"Coupled norm envelope, scale $\sqrt{\rho}$",
     ]
     colors = [BLUE, GREEN, ORANGE]
@@ -99,7 +99,7 @@ def coefficient_figure() -> None:
     ax.tick_params(axis="y", length=0, pad=8, colors=INK)
     ax.tick_params(axis="x", colors=MUTED)
     formula_labels = [
-        r"$C_\infty\simeq0.1827262$",
+        r"$C_\infty$",
         r"$U\simeq0.2140147$",
         r"$1/(\pi\sqrt{2})\simeq0.2250791$",
     ]

@@ -1,7 +1,11 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.05in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,graphicx,array,longtable,float}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,float}
 \newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newenvironment{resultgroup}{%
+  \par\noindent\begin{minipage}{\linewidth}%
+  \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}%
+}{\end{minipage}\par\medskip}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -22,78 +26,100 @@ SuperMatics Inc.\\ \href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-
 \begin{document}
 \maketitle
 \begin{abstract}
-Under an unsubtracted dispersion relation with no zero-frequency endpoint term, a passive scalar screened interaction has a positive bosonic spectral measure for its attractive retarded part. The sharp matched scalar Eliashberg ceiling uses the total glue moment, not the phonon moment, when the instantaneous subtraction is positive semidefinite. For coupled channels with energy-dependent densities of states, the height-weighted moment-operator norm gives a ceiling with coefficient $1/(\pi\sqrt2)$, optimal for independent Matsubara weights and for self-consistent imaginary branches with unrestricted externally prescribed real shifts. For finitely many matched channels with centered normal branches, the smaller scalar coefficient is sharp in a common soft limit, uniformly over different channel densities of states. It also holds for sufficiently broad centered bands at fixed glue. At arbitrary glue energies the centered class admits the smaller upper coefficient $U=\sqrt{6466219/3576050}/(2\pi)\simeq0.2140146706$, not asserted to be sharp. The same upper coefficient holds with arbitrary frequency-dependent real shifts if the channel-wise normal effective frequency is a holomorphic upper-half-plane self-map. The coupled relative-real optimum and any shifted-versus-centered excess remain open; causality of the glue alone is not the normal-propagator hypothesis. The spherical Fermi-surface Coulomb moment diverges logarithmically in three dimensions. In a projected single-plasmon model the onset diverges as the forward cutoff is removed, even at fixed electronic bandwidth and with the instantaneous repulsion retained. This does not apply to full-momentum jellium, for which we give a finite sufficient estimate on a bounded momentum domain. We also exhibit an example in which more normal scattering raises the finite-band onset.
+Under an unsubtracted dispersion relation with no zero-frequency endpoint term, a passive scalar screened interaction has a positive bosonic spectral measure for its attractive retarded part. The sharp matched scalar Eliashberg ceiling uses the total glue moment, not the phonon moment, when the instantaneous subtraction is positive semidefinite. For coupled channels with energy-dependent densities of states, the height-weighted moment-operator norm gives a ceiling with coefficient $1/(\pi\sqrt2)$, optimal for independent Matsubara weights and for self-consistent imaginary branches with unrestricted externally prescribed real shifts. For finitely many matched channels with centered normal branches, the smaller scalar coefficient is sharp in a common soft limit, uniformly over different channel densities of states. It also holds for sufficiently broad centered bands at fixed glue. At arbitrary glue energies the centered class admits the smaller upper coefficient $U=\sqrt{6466219/3576050}/(2\pi)\simeq0.2140146706$, not asserted to be sharp. This coefficient also bounds finite-channel shifted branches under the coupled comparison hypotheses, with a matched imaginary normal equation (allowing eligible folded normal dominance) and a holomorphic upper-half-plane self-map for the normal effective frequency in each channel. The coupled relative-real optimum and any shifted-versus-centered excess remain open; causality of the glue alone is not the normal-propagator hypothesis. The spherical Fermi-surface Coulomb moment diverges logarithmically in three dimensions. In a projected single-plasmon model the onset diverges as the forward cutoff is removed, even at fixed electronic bandwidth and with the instantaneous repulsion retained. This does not apply to full-momentum jellium, for which we give a finite sufficient estimate on a bounded momentum domain. We also exhibit an example in which more normal scattering raises the finite-band onset.
 \end{abstract}
 
 \section{Overview}
-How much can an attractive interaction raise the temperature at which pairing first becomes possible? In linear Eliashberg theory, the same retarded interaction can drive pairing and broaden the electronic states that pair. A single channel has a sharp ceiling when the pairing and normal equations use the same input. For coupled channels, the bound uses a weighted moment across channels. Centering the normal branches or imposing causality on each channel's normal propagator reduces the coefficient in that bound. The optimal coefficient at finite glue energy in those restricted classes remains open.
-\newpage
+The same retarded interaction can drive pairing and broaden the electronic states that pair. How high a pairing onset can that interaction support? In linear Eliashberg theory, a sharp single-channel ceiling follows when pairing and the normal self-energy use the same retarded transfer and density of states. Coupled channels have a more general ceiling. A smaller coefficient holds in two finite-channel classes: centered normal branches satisfying the folded normal-kernel hypotheses of Theorem~\ref{thm:centered-gap}, and causal shifted normal branches satisfying the comparison and normal-equation hypotheses of Theorem~\ref{thm:causal-shift}. Centering or causality alone is not enough. The best coefficient at finite glue energy in those restricted classes remains open.
 
-Write \(\tau=k_BT\). The linear onset \(\Tlin\) is the supremum of temperatures at which the pairing stability form has a negative direction, or zero if there is none. The positive retarded spectral measure \(\dd\mathfrak m\) has scalar moment \(J=\int\dd\mathfrak m\). For reciprocal coupled channels, \(\rho\) is the operator norm of the moment kernel \(J(x,y)=\int\dd\mathfrak m_{xy}\) with channels weighted by their density-of-states (DOS) heights. The scalar DOS height is \(N_{\max}\). The sharp scalar coefficient is \(\Cinf\simeq0.1827262478\); the valid centered and causal-branch coefficient is \(U=(2\pi)^{-1}\sqrt{6466219/3576050}\).
+Let \(T\) be temperature, \(k_B\) the Boltzmann constant and \(\tau=k_BT\). On a positive reflected normal branch, the linear onset \(\Tlin\) is the supremum of temperatures at which the pairing stability form has a negative direction, or zero if there is none. The positive retarded spectral measure \(\dd\mathfrak m\) has scalar moment \(J=\int\dd\mathfrak m\), and \(N_{\max}\) is the height of the electronic density of states (DOS). In reciprocal coupled channels, \(\rho\) is the norm of the moment operator with kernel \(J(x,y)=\int\dd\mathfrak m_{xy}\), where \(x,y\) index channels and the measure weights them by their DOS heights.
 
-Figure~\ref{fig:ceiling-route} summarizes how the branch hypotheses determine which coefficient is available.
-
-\paragraph{Scope.} These bounds concern a linearized model, not a measured or thermodynamic transition temperature. Causality of the interaction alone does not establish the needed causality of the shifted normal branch. The Coulomb moment diverges logarithmically in a spherical Fermi-surface projection, but that projection is not a full-momentum operator: the moment estimate is finite on a bounded three-dimensional momentum ball.
+Figure~\ref{fig:ceiling-route} shows how the comparison of the pairing and normal kernels, and the choice of normal branch, determine the available ceiling.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/ceiling-route.pdf}
+\includegraphics[width=0.8\textwidth]{figures/ceiling-route.pdf}
 \caption{The pairing and normal equations determine which comparison applies. The normal kernel either matches the pairing kernel or, where permitted, dominates its folded envelope. The diagram is schematic; it plots no data. Source: \texttt{figures/build\_figures.py}, based on the hypotheses of Theorems~\ref{thm:scalar}, \ref{thm:norm}, \ref{thm:centered-gap}, and \ref{thm:causal-shift}.}
 \label{fig:ceiling-route}
 \end{figure}
 
-\paragraph{Organisation.} The paper first establishes the sharp matched scalar result, then treats coupled-channel ceilings and the centered, causal, and flat-band regimes. It next examines Coulomb projections and finite-band comparison examples. Appendices~\ref{app:proofs}, \ref{app:coulomb}, and~\ref{app:witnesses} give the proofs and constructions.
-\newpage
+\paragraph{Scope.} These are linear-onset bounds, not measurements or thermodynamic transition temperatures. A causal interaction does not by itself give a causal normal propagator. The Coulomb moment diverges in a spherical Fermi-surface projection, while the corresponding full-momentum estimate on a bounded three-dimensional ball is finite.
 
-Figure~\ref{fig:coefficient-comparison} compares the three dimensionless coefficients, including the general coupled coefficient \(1/(\pi\sqrt{2})\). The theorem scales differ, so bar lengths alone are not onset temperatures.
+\paragraph{Organisation.} The paper first establishes the sharp matched scalar result, then treats coupled-channel ceilings and the centered, causal, and flat-band regimes. It next examines Coulomb projections and finite-band comparison examples. Appendices~\ref{app:proofs}, \ref{app:coulomb}, and~\ref{app:witnesses} give the proofs and constructions.
+
+\begin{resultgroup}
+\section{Results at a glance}
+Figure~\ref{fig:coefficient-comparison} compares the sharp scalar coefficient \(\Cinf\), the finite-channel improvement \(U\), and the general coupled coefficient \(1/(\pi\sqrt{2})\). The coefficients multiply different moment scales, so bar lengths alone are not onset temperatures.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/coefficient-comparison.pdf}
-\caption{The coefficients are \(\Cinf\simeq0.1827262478\) (Theorem~\ref{thm:scalar}), \(U=(2\pi)^{-1}\sqrt{6466219/3576050}\) (Theorem~\ref{thm:centered-gap}), and \(1/(\pi\sqrt{2})\) (Theorem~\ref{thm:norm}). The scalar coefficient multiplies \(\sqrt{N_{\max}J}\); the other two multiply \(\sqrt{\rho}\), so the bars compare coefficients rather than onset temperatures. These are theorem bounds, not measured values. Source: \texttt{figures/build\_figures.py}; the plotted values come from the formulas in the cited theorems.}
+\includegraphics[width=0.76\textwidth]{figures/coefficient-comparison.pdf}
+\caption{The bars show \(\Cinf\) (Theorem~\ref{thm:scalar}), \(U=(2\pi)^{-1}\sqrt{6466219/3576050}\) (Theorems~\ref{thm:centered-gap} and~\ref{thm:causal-shift}), and \(1/(\pi\sqrt{2})\) (Theorem~\ref{thm:norm}). The scalar coefficient multiplies \(\sqrt{N_{\max}J}\); the other two multiply \(\sqrt{\rho}\). These are coefficients in theorem bounds, not measured values. Source: \texttt{figures/build\_figures.py}, using the coefficients in the cited theorems.}
 \label{fig:coefficient-comparison}
 \end{figure}
 
-\section{Results at a glance}
-Table~\ref{tab:results} summarizes the bounds and the conditions under which they hold. PSD means positive semidefinite. The appendices give analytic proof details and constructions; the sharp scalar theorem is imported from the finite-band companion.
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}R{1.43in}R{3.55in}R{1.23in}@{}}
-\caption{Results, hypotheses, and status. The coefficients multiply the theorem scales shown in the result column.}\label{tab:results}\\
+\subsection*{Scalar and coupled ceilings}
+Table~\ref{tab:ceilings} separates a strict bound at a fixed spectrum from sharpness over a class. The matched scalar coefficient is sharp in its class. The general coupled coefficient is sharp for two relaxations, not necessarily for full coupled normal solutions. PSD means positive semidefinite.
+\begin{table}[H]
+\centering\small
+\caption{The sharp scalar ceiling and the general coupled bound.}\label{tab:ceilings}
+\begin{tabular}{@{}R{1.34in}R{3.74in}R{1.13in}@{}}
 \hline
-\textbf{Result} & \textbf{Essential conditions} & \textbf{Status and location}\\
+\textbf{Result} & \textbf{Conditions} & \textbf{Status and location}\\
 \hline
-\endfirsthead
-\caption[]{Results, hypotheses, and status (continued).}\\
+Scalar ceiling, \(k_B\Tlin<\Cinf\sqrt{N_{\max}J}\) & Positive reflected scalar branch; finite positive DOS height, zero-transfer strength and moment; same DOS and radially independent retarded transfer in pairing and normal self-energy; no vertex terms; odd and relative-real normal equations (relative to the zeroth mode) with the stated ordinary Matsubara-order convergence; bounded PSD instantaneous pairing subtraction allowed. & Proved and sharp in class; Theorem~\ref{thm:scalar}\\
 \hline
-\textbf{Result} & \textbf{Essential conditions} & \textbf{Status and location}\\
+Coupled norm ceiling, \(k_B\Tlin<\sqrt{\rho}/(\pi\sqrt{2})\) & Positive reflected branch; sigma-finite channel measure with finite local DOS heights; reciprocal measurable, radially independent kernels; bounded normal rows; positive Lorentzian-mixture pairing envelope bounding the transfer modulus, with zero-transfer envelope bounded on channel \(L^2\); folded normal dominance over the folded envelope; defined forms; bounded PSD subtraction; finite positive moment norm. Sharp for independent Matsubara weights in \([0,1]\) and for finite-DOS external shifts with neither the relative-real equation nor causal continuation. & Proved, strict at fixed spectrum even on a continuum; Theorem~\ref{thm:norm}\\
 \hline
-\endhead
-Sharp scalar moment ceiling, \(k_B\Tlin<\Cinf\sqrt{N_{\max}J}\) & Positive reflected scalar branch; finite positive DOS height, zero-transfer strength, and moment; identical DOS and radially independent retarded transfer in pairing and normal self-energy; no vertex terms; odd and relative-real normal equations with the stated Matsubara-order convergence; bounded PSD instantaneous pairing subtraction allowed. & Proved and sharp in class; Theorem~\ref{thm:scalar}\\
+\end{tabular}
+\end{table}
+\end{resultgroup}
+
+\begin{resultgroup}
+\subsection*{Finite-channel improvements, bandwidth and softening}
+Table~\ref{tab:finite-ceilings} distinguishes bounds based on the normal branch from bounds based on bandwidth or spectral softening. To apply the shifted ceiling to a full normal solution, check the causal-propagator hypothesis as well as both normal equations. At fixed glue the scalar coefficient holds for flat or sufficiently broad bands; the separate soft limit lowers the glue energies at fixed moment.
+\begin{table}[H]
+\centering\small
+\caption{Finite-channel ceilings and an auxiliary Poisson comparison.}\label{tab:finite-ceilings}
+\begin{tabular}{@{}R{1.34in}R{3.74in}R{1.13in}@{}}
 \hline
-Coupled-channel norm ceiling, \(k_B\Tlin<\sqrt{\rho}/(\pi\sqrt{2})\) & Positive reflected branch; sigma-finite channel measure with finite local DOS heights; reciprocal measurable, radially independent transfer kernels; bounded normal rows; zero-transfer envelope bounded on channel \(L^2\); folded normal kernel dominates the folded positive Lorentzian-mixture pairing envelope; forms defined; bounded PSD subtraction; \(0<\rho<\infty\). & Proved; sharp for independent weights and unrestricted external shifts; Theorem~\ref{thm:norm}\\
+\textbf{Result} & \textbf{Conditions} & \textbf{Status and location}\\
 \hline
-Centered-branch ceiling, \(k_B\Tlin<U\sqrt{\rho}\) & Finite channels; nonnegative integrable even DOS bounded by channel heights; no real normal shifts; reciprocal positive Lorentzian-mixture spectra; bounded folded rows dominate the folded pairing envelope; the other coupled-form hypotheses hold. & Proved; best centered coefficient open; Theorem~\ref{thm:centered-gap}\\
+Centered ceiling, \(k_B\Tlin<U\sqrt{\rho}\) & Coupled form hypotheses; finitely many channels with nonnegative, integrable even DOS bounded by channel heights and no real shifts; reciprocal positive Lorentzian-mixture normal kernel with bounded folded rows dominating the folded pairing envelope. & Proved; best coefficient open; Theorem~\ref{thm:centered-gap}\\
 \hline
-Poisson comparison and a first-pair DOS bound & A holomorphic upper-half-plane self-map evaluated at two positive imaginary frequencies with ratio greater than one; fixed normalized measurable DOS between zero and one in scaled energy at the chosen temperature for the first-pair bound (frequency ratio three). No centering, evenness, monotone width, or common channel DOS is required. & Proved; Proposition~\ref{prop:harnack}\\
+Causal shifted ceiling, \(k_B\Tlin<U\sqrt{\rho}\) & Coupled model and form hypotheses; finitely many positive-height channels with fixed nonnegative height-bounded DOS; one holomorphic upper-half-plane self-map per channel at every tested temperature, with propagator causality pointwise in radial energy; matched imaginary normal equation, with eligible folded dominance and bounded PSD pairing subtraction allowed. A full normal solution must also satisfy the relative real equation. & Conditional on the causal branch; Theorem~\ref{thm:causal-shift}\\
 \hline
-Causal shifted-branch ceiling, \(k_B\Tlin<U\sqrt{\rho}\) & All coupled norm theorem's model and form hypotheses; finitely many positive-height channels with fixed nonnegative height-bounded DOS; one holomorphic upper-half-plane self-map per channel, pointwise in radial energy at every tested temperature; matched imaginary equation, with eligible folded dominance and bounded PSD subtraction allowed. Full normal solutions must additionally satisfy the relative real equation. & Conditional on the causal branch; Theorem~\ref{thm:causal-shift}\\
+Poisson comparison and first-pair DOS bound & Holomorphic upper-half-plane self-map evaluated at two positive imaginary frequencies with ratio greater than one; fixed normalized DOS between zero and one in scaled energy at the chosen temperature for the first-pair bound (ratio three). No centering, evenness, monotone widths or common channel DOS required. & Proved; Proposition~\ref{prop:harnack}\\
 \hline
-Flat DOS and broad centered boxes, \(k_B\Tlin<\Cinf\sqrt{\rho}\) & Finitely many channels; reciprocal nonnegative spectral measure; finite positive moment norm and finite zero-transfer entries; same retarded part in pairing and normal equations; constant DOS or sufficiently broad centered boxes at fixed physical glue; fixed DOS heights. Box widths may depend on the full spectrum; no proportional spectra or widths across channels are required. & Proved under stated hypotheses; Theorem~\ref{thm:flat}\\
+Flat DOS and broad centered boxes, \(k_B\Tlin<\Cinf\sqrt{\rho}\) & Finitely many channels; reciprocal nonnegative spectral measure; finite positive moment norm and finite zero-transfer entries; same retarded part in both equations; constant DOS or sufficiently broad centered boxes at fixed physical glue; fixed DOS heights. Required box widths may depend on the full spectrum. Neither spectra nor normal widths need be proportional across channels. & Proved under stated hypotheses; Theorem~\ref{thm:flat}\\
 \hline
-Common soft scaling, asymptotic \(k_B\Tlin\) at most \(\Cinf\sqrt{\rho}\) & At fixed positive temperature, finitely many channels; fixed reciprocal nonnegative measures with finite moment and inverse moment on positive energies; common energy softening at fixed moment; same retarded measure in both equations; actual centered branch with no real shifts; uniform over integrable, height-normalized even DOS families between zero and one. The onset limit holds at fixed physical spectral profile and moment norm. & Proved and sharp in the limit only; Theorem~\ref{thm:soft-phys}\\
+Common soft scaling: uniform onset limsup at most \(\Cinf\sqrt{\rho}\) in energy units & Finitely many channels; fixed reciprocal nonnegative measures on positive energies with finite moment and inverse moment; common energy softening at fixed moment; matched retarded measure and actual centered branch with no real shifts. The form estimate is at fixed positive temperature. The onset limsup takes the supremum of \(k_B\Tlin\) over all integrable, height-normalized even DOS families between zero and one at fixed physical spectral profile and moment norm. & Proved and sharp in the limit; not a finite-energy comparison; Theorem~\ref{thm:soft-phys}\\
 \hline
-Logarithmically divergent forward Coulomb row & Reducible density response in jellium; all spins included; loss at opposite momenta equivalent or averaged; SI Coulomb convention; spherical Fermi-surface row measure with a forward cutoff. & Exact projected row; Section~\ref{sec:coulomb}\\
+\end{tabular}
+\end{table}
+\end{resultgroup}
+
+\begin{resultgroup}
+\subsection*{Coulomb models and a scattering counterexample}
+Table~\ref{tab:scope-results} distinguishes the on-shell projection from the bounded full-momentum domain. The last row is a separate counterexample: it changes the normal spectrum without changing the pairing kernel.
+\begin{table}[H]
+\centering\small
+\caption{Domain-specific Coulomb results and a finite-band counterexample.}\label{tab:scope-results}
+\begin{tabular}{@{}R{1.34in}R{3.74in}R{1.13in}@{}}
 \hline
-Finite full-momentum stability bound & Full three-dimensional momentum ball with measure \(\dd^3k/(2\pi)^3\); positive reflected branch, folded normal dominance, well-defined forms, and PSD instantaneous subtraction. & Sufficient conditional bound; Section~\ref{sec:coulomb}\\
+\textbf{Result} & \textbf{Conditions} & \textbf{Status and location}\\
 \hline
-No cutoff-uniform onset ceiling at fixed projected bandwidth & On-shell single-plasmon potential in the spherical constant harmonic; fixed plasmon energy \(E_p>0\) and half-width \(W>0\) of the height-normalized centered box; projected instantaneous repulsion retained. At each fixed \(\tau\ge \sqrt{12}\,E_p/(2\pi)\), sufficiently large projected coupling gives instability. & Proved for projected family only; Proposition~\ref{prop:plasmon}\\
+Logarithmically divergent projected Coulomb row & Reducible density response in jellium; all spins included; loss at opposite momenta equivalent or averaged; SI Coulomb convention; spherical Fermi-surface row measure with a forward cutoff. & Exact projected row; Section~\ref{sec:coulomb}\\
+\hline
+Finite full-momentum stability bound & Bounded three-dimensional momentum ball with measure \(\dd^3k/(2\pi)^3\); positive reflected branch, folded normal dominance, well-defined forms and PSD instantaneous subtraction. No claim on an unrestricted ultraviolet domain. & Sufficient conditional bound; Section~\ref{sec:coulomb}\\
+\hline
+No cutoff-uniform onset ceiling at fixed projected bandwidth & On-shell single-plasmon potential in the spherical constant harmonic; fixed plasmon energy \(E_p>0\) and height-normalized centered box of fixed half-width \(W>0\). The projected coupling and retained instantaneous repulsion share a prefactor proportional to \(\log(2k_F/\delta)\), with Fermi wave number \(k_F\) and forward cutoff \(\delta\). At each fixed \(\tau\ge\sqrt{12}\,E_p/(2\pi)\), sufficiently large projected coupling gives instability. & Proved for projected family only; Proposition~\ref{prop:plasmon}\\
 \hline
 Higher linear onset with a larger normal spectrum & Two effective centered finite-band reciprocal models with identical pairing kernels; the second normal spectrum dominates the first as a measure. Pairing and normal kernels are independently specified. & Constructive counterexample; Proposition~\ref{prop:scattering}\\
 \hline
-\end{longtable}
-\setlength{\tabcolsep}{6pt}
-\normalsize
+\end{tabular}
+\end{table}
+\end{resultgroup}
 
 \section{Passive scalar transfer and the sharp matched ceiling}
 Use energies for bosonic and fermionic frequency variables. On a positive reflected normal branch, let \(W^R\) be a reciprocal scalar retarded transfer, obey the reality relation, and tend to a finite real \(W_\infty\) at high frequency. Assume \(W^R-W_\infty\) obeys an unsubtracted dispersion relation exhausted by the reflected positive-frequency loss \(\dd B=-\pi^{-1}\operatorname{Im}W^R(E+i0)\dd E\), a nonnegative measure including any atoms at \(E>0\). No singular contribution supported at zero frequency is allowed. Pairing the positive- and negative-energy halves of the dispersion integral gives

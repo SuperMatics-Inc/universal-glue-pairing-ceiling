@@ -1,9 +1,16 @@
 # Readable revision record
 
-- Added a plain-language Overview, an Organisation paragraph, and a results table that pairs each bound with its hypotheses and status. The headline ceiling statements remain in the main text with short proof sketches. Appendix A holds the scalar, coupled, centered, Poisson, causal, flat-band and soft-limit proof details and the unrestricted external-shift witness. Appendix B holds the Coulomb derivations and projected plasmon constructions. Appendix C holds the scattering and signed-projection witnesses. The Poisson comparison and the two witness propositions accompany their proofs in the appendices.
+- Added a plain-language Overview, an Organisation paragraph, and results tables that pair each bound with its hypotheses and status. The headline ceiling statements remain in the main text with short proof sketches. Appendix A holds the scalar, coupled, centered, Poisson, causal, flat-band and soft-limit proof details and the unrestricted external-shift witness. Appendix B holds the Coulomb derivations and projected plasmon constructions. Appendix C holds the scattering and signed-projection witnesses. The Poisson comparison and the two witness propositions accompany their proofs in the appendices.
 - Added the corresponding email `davisrens@gmail.com`; kept the affiliation and marked it for confirmation at submission. Kept the AI-use disclosure byte-identical. There are no separate funding, competing-interest or data/code availability statements in the baseline manuscript.
 - Kept the deposited paper and supplement identifiers. The repository PDF is the readable build, not a replacement for either DOI deposit. The original replay evidence and CI assertions are unchanged; CI now pins the build epoch.
-- Pages: 14 in the `origin/main` PDF; 20 in this build. Artifact: `main.pdf`, 228,396 bytes, SHA-256 `b5ec479f5e45690b2b09e90c848f922420eb93b7e153b30557d092db66f88582`.
+- Pages: 14 in the `origin/main` PDF; 20 in this build. Artifact: `main.pdf`, 229,231 bytes, SHA-256 `469ec780bd0f1057f6ed02e35df8ba4050fd1bd9b57e7d54bd991922fda0c0e9`.
+
+## Review fixes
+
+1. Limited the improved ceilings in the summaries to the finite-channel centered and causal classes and their respective normal-equation and comparison hypotheses. Defined temperature and the Boltzmann constant before defining linear onset on a positive reflected branch.
+2. Separated strictness at fixed spectrum from sharpness over relaxed weights or external shifts. Restored the role of normal widths in the flat-DOS result, the uniform onset limsup and its DOS scope in the soft-scaling result, and the bounded full-momentum domain and cutoff-dependent coupling in the Coulomb results.
+3. Reflowed the Overview and split the results into three prose-led groups. Kept each group with its table so no page consists solely of a table or figure.
+4. Used the symbolic scalar coefficient in the bar label rather than a downward-rounded decimal. The scalar bar length and the coefficient in the theorem are unchanged.
 
 ## Figures and sources
 
@@ -62,4 +69,4 @@ README AI-use disclosure: BYTE-IDENTICAL
 
 ## Build and layout
 
-Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795046400` exited 0. The TeX log had no overfull or underfull boxes, undefined references or citations, or badness warnings. All 20 pages were rendered at 2x and visually inspected. After the final Organisation edit, page 2 was inspected again and the other 19 pages matched the previously reviewed renders pixel for pixel. The Windows toolchain emitted a Fontconfig configuration message; it did not prevent a successful build or produce missing text in the reviewed PDF.
+Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795046400` exited 0. The TeX log had no overfull or underfull boxes, undefined references or citations, or badness warnings. All 20 pages were rendered at 2× and visually inspected on contact sheets. The Windows toolchain emitted a Fontconfig configuration message; the build exited 0 and the reviewed pages rendered with text.
