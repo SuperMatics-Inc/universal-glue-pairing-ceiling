@@ -1,0 +1,65 @@
+# Readable revision record
+
+- Added a plain-language Overview, an Organisation paragraph, and a results table that pairs each bound with its hypotheses and status. The headline ceiling statements remain in the main text with short proof sketches. Appendix A holds the scalar, coupled, centered, Poisson, causal, flat-band and soft-limit proof details and the unrestricted external-shift witness. Appendix B holds the Coulomb derivations and projected plasmon constructions. Appendix C holds the scattering and signed-projection witnesses. The Poisson comparison and the two witness propositions accompany their proofs in the appendices.
+- Added the corresponding email `davisrens@gmail.com`; kept the affiliation and marked it for confirmation at submission. Kept the AI-use disclosure byte-identical. There are no separate funding, competing-interest or data/code availability statements in the baseline manuscript.
+- Kept the deposited paper and supplement identifiers. The repository PDF is the readable build, not a replacement for either DOI deposit. The original replay evidence and CI assertions are unchanged; CI now pins the build epoch.
+- Pages: 14 in the `origin/main` PDF; 20 in this build. Artifact: `main.pdf`, 228,396 bytes, SHA-256 `b5ec479f5e45690b2b09e90c848f922420eb93b7e153b30557d092db66f88582`.
+
+## Figures and sources
+
+- `figures/ceiling-route.pdf` and `.png`: schematic from the branch and comparison hypotheses of Theorems 1 through 4 in `main.tex`; no data.
+- `figures/coefficient-comparison.pdf` and `.png`: the stated scalar constant and the formulas for the coupled and centered coefficients from Theorems 1 through 3 in `main.tex`. The causal bound uses the same centered coefficient. Bars compare theorem coefficients, not onset temperatures or measurements, and the scalar and coupled moment scales are shown separately.
+- `figures/build_figures.py` generates both figures. The PNGs are 1,321 and 1,296 pixels wide respectively. The standalone figures and the manuscript were reviewed for clipping and label collisions.
+
+## Statement corrections
+
+None. The nine theorem-like statements match `origin/main` after normalizing whitespace and cross-reference markup.
+
+## Verbatim check
+
+Run from the repository root with Python 3. The comparison is order independent and checks each environment's kind, title and body, including multiplicity.
+
+```sh
+python - <<'PY'
+from collections import Counter
+from pathlib import Path
+import re
+import subprocess
+
+root = Path.cwd()
+
+def original(path):
+    return subprocess.check_output(['git', '-C', str(root), 'show', f'origin/main:{path}'])
+
+env = re.compile(r'\\begin\{(theorem|lemma|proposition|corollary|conjecture)\}(?:\[([^\]]*)\])?(.*?)\\end\{\1\}', re.S)
+refs = re.compile(r'\\(?:label|ref|eqref|autoref)\{[^{}]*\}')
+
+def statements(source):
+    return Counter((kind, title, ' '.join(refs.sub('', body).split()))
+                   for kind, title, body in env.findall(source.decode('utf-8')))
+
+base = statements(original('main.tex'))
+new = statements((root / 'main.tex').read_bytes())
+print(f'origin/main environments: {base.total()}; revised environments: {new.total()}')
+print('normalized theorem-like diff: ' + ('EMPTY' if base == new else 'NONEMPTY'))
+if base != new:
+    print('Removed:', base - new, '\nAdded:', new - base)
+    raise SystemExit(1)
+
+disclosure = rb"(?m)^AI agents generated proofs, certificates, code, and manuscript drafts and edits under D\. Rens' direction and review\.$"
+old_ai = re.findall(disclosure, original('README.md'))
+new_ai = re.findall(disclosure, (root / 'README.md').read_bytes())
+assert len(old_ai) == 1 and new_ai == old_ai
+print('README AI-use disclosure: BYTE-IDENTICAL')
+PY
+```
+
+```text
+origin/main environments: 9; revised environments: 9
+normalized theorem-like diff: EMPTY
+README AI-use disclosure: BYTE-IDENTICAL
+```
+
+## Build and layout
+
+Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795046400` exited 0. The TeX log had no overfull or underfull boxes, undefined references or citations, or badness warnings. All 20 pages were rendered at 2x and visually inspected. After the final Organisation edit, page 2 was inspected again and the other 19 pages matched the previously reviewed renders pixel for pixel. The Windows toolchain emitted a Fontconfig configuration message; it did not prevent a successful build or produce missing text in the reviewed PDF.

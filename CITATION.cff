@@ -1,5 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite the paper and its replay supplement."
+message: >-
+  Please cite the paper and its replay supplement. The repository main.pdf is
+  20 pages and 228396 bytes, with SHA-256
+  b5ec479f5e45690b2b09e90c848f922420eb93b7e153b30557d092db66f88582.
+  See BUILD.md for the reproducible build.
 title: "Replay supplement for What a glue moment bounds in linear Eliashberg theory"
 type: software
 version: 1.0.0
@@ -10,6 +14,7 @@ license: Apache-2.0
 authors:
   - family-names: Rens
     given-names: Davis
+    email: davisrens@gmail.com
     affiliation: SuperMatics Inc.
     orcid: https://orcid.org/0000-0001-5839-5197
 preferred-citation:
@@ -20,5 +25,6 @@ preferred-citation:
   authors:
     - family-names: Rens
       given-names: Davis
+      email: davisrens@gmail.com
       affiliation: SuperMatics Inc.
       orcid: https://orcid.org/0000-0001-5839-5197

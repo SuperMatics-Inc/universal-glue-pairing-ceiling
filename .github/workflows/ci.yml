@@ -6,6 +6,8 @@ jobs:
   verification:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      SOURCE_DATE_EPOCH: '1795046400'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
