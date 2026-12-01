@@ -32,7 +32,7 @@ Under an unsubtracted dispersion relation with no zero-frequency endpoint term, 
 \section{Overview}
 The same retarded interaction can drive pairing and broaden the electronic states that pair. How high a pairing onset can that interaction support? In linear Eliashberg theory, a sharp single-channel ceiling follows when pairing and the normal self-energy use the same retarded transfer and density of states. Coupled channels have a more general ceiling. A smaller coefficient holds in two finite-channel classes: centered normal branches satisfying the folded normal-kernel hypotheses of Theorem~\ref{thm:centered-gap}, and causal shifted normal branches satisfying the comparison and normal-equation hypotheses of Theorem~\ref{thm:causal-shift}. Centering or causality alone is not enough. The best coefficient at finite glue energy in those restricted classes remains open.
 
-Let \(T\) be temperature, \(k_B\) the Boltzmann constant and \(\tau=k_BT\). On a positive reflected normal branch, the linear onset \(\Tlin\) is the supremum of temperatures at which the pairing stability form has a negative direction, or zero if there is none. The positive retarded spectral measure \(\dd\mathfrak m\) has scalar moment \(J=\int\dd\mathfrak m\), and \(N_{\max}\) is the height of the electronic density of states (DOS). In reciprocal coupled channels, \(\rho\) is the norm of the moment operator with kernel \(J(x,y)=\int\dd\mathfrak m_{xy}\), where \(x,y\) index channels and the measure weights them by their DOS heights.
+Let \(T\) be temperature, \(k_B\) the Boltzmann constant and \(\tau=k_BT\). On a positive reflected normal branch, the linear onset \(\Tlin\) is the supremum of temperatures at which the pairing stability form has a negative direction, or zero if there is none. The positive retarded spectral measure \(\dd\mathfrak m\) has scalar moment \(J=\int\dd\mathfrak m\), and \(N_{\max}\) is the height of the electronic density of states (DOS). In reciprocal coupled channels, \(\rho\) is the norm of the moment operator for the positive pairing envelope, not for the signed projected transfer. Its kernel is \(J(x,y)=\int\dd\mathfrak m_{xy}\), where \(\dd\mathfrak m_{xy}\) is the envelope's spectral measure and \(x,y\) index channels. The channel measure weights them by their DOS heights.
 
 Figure~\ref{fig:ceiling-route} shows how the comparison of the pairing and normal kernels, and the choice of normal branch, determine the available ceiling.
 
@@ -101,7 +101,7 @@ Common soft scaling: uniform onset limsup at most \(\Cinf\sqrt{\rho}\) in energy
 
 \begin{resultgroup}
 \subsection*{Coulomb models and a scattering counterexample}
-Table~\ref{tab:scope-results} distinguishes the on-shell projection from the bounded full-momentum domain. The last row is a separate counterexample: it changes the normal spectrum without changing the pairing kernel.
+Table~\ref{tab:scope-results} distinguishes the on-shell projection from the bounded full-momentum domain. In the plasmon row, \(q\) is the momentum-transfer magnitude, \(v(q)\) is the bare Coulomb potential and \(\nu\) is a bosonic Matsubara energy. The last row is a separate counterexample: it changes the normal spectrum without changing the pairing kernel.
 \begin{table}[H]
 \centering\small
 \caption{Domain-specific Coulomb results and a finite-band counterexample.}\label{tab:scope-results}
@@ -113,7 +113,7 @@ Logarithmically divergent projected Coulomb row & Reducible density response in 
 \hline
 Finite full-momentum stability bound & Bounded three-dimensional momentum ball with measure \(\dd^3k/(2\pi)^3\); positive reflected branch, folded normal dominance, well-defined forms and PSD instantaneous subtraction. No claim on an unrestricted ultraviolet domain. & Sufficient conditional bound; Section~\ref{sec:coulomb}\\
 \hline
-No cutoff-uniform onset ceiling at fixed projected bandwidth & On-shell single-plasmon potential in the spherical constant harmonic; fixed plasmon energy \(E_p>0\) and height-normalized centered box of fixed half-width \(W>0\). The projected coupling and retained instantaneous repulsion share a prefactor proportional to \(\log(2k_F/\delta)\), with Fermi wave number \(k_F\) and forward cutoff \(\delta\). At each fixed \(\tau\ge\sqrt{12}\,E_p/(2\pi)\), sufficiently large projected coupling gives instability. & Proved for projected family only; Proposition~\ref{prop:plasmon}\\
+No cutoff-uniform onset ceiling at fixed projected bandwidth & On-shell kernel \(W(q,i\nu)=v(q)\nu^2/(E_p^2+\nu^2)\) in the spherical constant harmonic, with fixed plasmon energy \(E_p>0\) and a centered, height-normalized DOS box of fixed half-width \(W>0\). The projected coupling and retained instantaneous repulsion share a prefactor proportional to \(\log(2k_F/\delta)\), with Fermi wave number \(k_F\) and forward cutoff \(\delta\). At each fixed \(\tau\ge\sqrt{12}\,E_p/(2\pi)\), sufficiently large projected coupling gives instability. & Proved for projected family only; Proposition~\ref{prop:plasmon}\\
 \hline
 Higher linear onset with a larger normal spectrum & Two effective centered finite-band reciprocal models with identical pairing kernels; the second normal spectrum dominates the first as a measure. Pairing and normal kernels are independently specified. & Constructive counterexample; Proposition~\ref{prop:scattering}\\
 \hline
@@ -221,7 +221,7 @@ It diverges logarithmically as \(\delta\downarrow0\); this is a projected row, n
 
 \section{Why fixed-branch comparison cannot compare all onsets}
 Increasing the normal spectrum while leaving the pairing kernel fixed can raise the linear onset. In the two-channel counterexample, added scattering broadens the second channel and reduces its normal contribution to the first. The construction and its estimates are in Proposition~\ref{prop:scattering} and Appendix~\ref{app:proof-scattering}.
-\paragraph{Signed projections.} A signed Matsubara projection can cancel even when a pairing direction is unstable, so an envelope by total variation matters. The two-patch construction is in Appendix~\ref{app:signed-projection}.
+\paragraph{Signed projections.} The signed spectral moment of a projected transfer can cancel even when the projected transfer stays positive at every finite Matsubara index and a pairing direction is unstable. A total-variation envelope avoids that cancellation. The two-patch example is in Appendix~\ref{app:signed-projection}.
 
 
 \section{Relation to prior bounds and scope}
@@ -466,7 +466,7 @@ With the matched normal spectrum, the even $AA$ transfer row is at most $20$ for
 Now add only a normal $BB$ line with weighted transfer $10^{16}/[1+(\tau j)^2]$. At $\tau=101/100$ the same-index normal term gives $s_{B,0}\ge (10^{16}/2)b_{B,0}$. The box bound implies $b_{B,0}^2\le4\cdot10^7/(9\cdot10^{16})<10^{-8}$. In $A$ the equal-index contribution from $B$ is below $1/10$, and the sum from other $B$ indices is below $1000/(1+10^4\tau^2)<1/10$ by telescoping and $b_{B,n}\le1$. Consequently $s_{A,0}<26/5$ and $b_{A,0}>89/100$. The even one-mode $A$ trial has pairing quotient greater than $(59/10)(89/100)/(26/5)>1$. Hence $k_B\Tlin\ge101/100$. Broadening $B$ lowers its contribution to the normal self-energy of $A$ without changing the pairing moment norm. This uses independently specified normal and pairing kernels, not the addition of a matched phonon to a microscopic model. The instability demonstrated here is below the putative sharp pairing-moment scale, which is at least $4\pi\Cinf$ in this example. The witness disproves monotonicity; it neither proves nor refutes an upper bound at that scale.
 \end{proof}
 \subsection{Signed projected moment}\label{app:signed-projection}
-A signed projected moment need not be a positive budget even under normal spectral dominance. On two equivalent flat patches at $\tau=1$, let $8/(1+j^2)$ be the diagonal line and $8/(64+j^2)$ the off-diagonal line. The antisymmetric channel sees their difference, with zero signed moment; the normal row sees their sum. The first even pairing quotient is $6111/4745>1$. An envelope by total variation avoids the cancellation. This distinction matters even when all the signed projected Matsubara values are positive.
+The signed spectral moment of a projected transfer can vanish even under normal spectral dominance. On two equivalent flat patches at $\tau=1$, let $8/(1+j^2)$ be the diagonal line and $8/(64+j^2)$ the off-diagonal line. The normal row sees their sum. The antisymmetric channel sees their difference, $504/[(1+j^2)(64+j^2)]>0$ at every finite Matsubara index $j$. The two spectral lines carry equal and opposite weights in this projection, so its signed spectral moment is zero. The first even pairing quotient is $6111/4745>1$. A total-variation envelope keeps both weights positive and avoids the moment cancellation.
 
 \begingroup
 \raggedright

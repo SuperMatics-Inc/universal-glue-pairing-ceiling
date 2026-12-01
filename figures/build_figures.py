@@ -1,6 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
 """Generate the schematic and exact-coefficient comparison used in the paper.
 
 The coefficient data are taken from Theorems 1, 2, and 3 of main.tex.
+The PDF and PNG outputs are licensed under CC-BY-4.0; see ../LICENSE.
 """
 from pathlib import Path
 import math

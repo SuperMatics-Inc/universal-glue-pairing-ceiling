@@ -3,7 +3,7 @@
 - Added a plain-language Overview, an Organisation paragraph, and results tables that pair each bound with its hypotheses and status. The headline ceiling statements remain in the main text with short proof sketches. Appendix A holds the scalar, coupled, centered, Poisson, causal, flat-band and soft-limit proof details and the unrestricted external-shift witness. Appendix B holds the Coulomb derivations and projected plasmon constructions. Appendix C holds the scattering and signed-projection witnesses. The Poisson comparison and the two witness propositions accompany their proofs in the appendices.
 - Added the corresponding email `davisrens@gmail.com`; kept the affiliation and marked it for confirmation at submission. Kept the AI-use disclosure byte-identical. There are no separate funding, competing-interest or data/code availability statements in the baseline manuscript.
 - Kept the deposited paper and supplement identifiers. The repository PDF is the readable build, not a replacement for either DOI deposit. The original replay evidence and CI assertions are unchanged; CI now pins the build epoch.
-- Pages: 14 in the `origin/main` PDF; 20 in this build. Artifact: `main.pdf`, 229,231 bytes, SHA-256 `469ec780bd0f1057f6ed02e35df8ba4050fd1bd9b57e7d54bd991922fda0c0e9`.
+- Pages: 14 in the `origin/main` PDF; 20 in this build. Artifact: `main.pdf`, 229,554 bytes, SHA-256 `5996e70bb5b843f5c41ab1046406c7778cdbd4ae2b3cff05af2b3ef299e84fdc`.
 
 ## Review fixes
 
@@ -11,6 +11,12 @@
 2. Separated strictness at fixed spectrum from sharpness over relaxed weights or external shifts. Restored the role of normal widths in the flat-DOS result, the uniform onset limsup and its DOS scope in the soft-scaling result, and the bounded full-momentum domain and cutoff-dependent coupling in the Coulomb results.
 3. Reflowed the Overview and split the results into three prose-led groups. Kept each group with its table so no page consists solely of a table or figure.
 4. Used the symbolic scalar coefficient in the bar label rather than a downward-rounded decimal. The scalar bar length and the coefficient in the theorem are unchanged.
+
+### Round 2
+
+1. Defined the coupled moment from the positive pairing envelope in the Overview. Clarified in the main text and Appendix C that only the signed spectral moment cancels in the two-patch example. The projected transfer is positive at every finite Matsubara index and the first even pairing quotient is `6111/4745 > 1`.
+2. Stated the single-plasmon transfer kernel in both fixed-bandwidth tables, keeping the cutoff dependence, temperature threshold and projected-only scope. Proposition 8 already specifies this kernel and is unchanged.
+3. Specified CC-BY-4.0 for both standalone figures in PDF and PNG format and Apache-2.0 for `figures/build_figures.py`, without changing any existing grant. Figure artwork and plotted values are unchanged.
 
 ## Figures and sources
 
@@ -70,3 +76,5 @@ README AI-use disclosure: BYTE-IDENTICAL
 ## Build and layout
 
 Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795046400` exited 0. The TeX log had no overfull or underfull boxes, undefined references or citations, or badness warnings. All 20 pages were rendered at 2× and visually inspected on contact sheets. The Windows toolchain emitted a Fontconfig configuration message; the build exited 0 and the reviewed pages rendered with text.
+
+The round 2 build preserves the 20-page layout. The clean-archive rebuild procedure and byte comparison are in [BUILD.md](BUILD.md). No replay inputs or CI assertions changed; the replay suite and hosted CI were not rerun for these text and licence changes.

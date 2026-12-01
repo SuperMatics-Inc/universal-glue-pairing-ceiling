@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: >-
   Please cite the paper and its replay supplement. The repository main.pdf is
-  20 pages and 229231 bytes, with SHA-256
-  469ec780bd0f1057f6ed02e35df8ba4050fd1bd9b57e7d54bd991922fda0c0e9.
+  20 pages and 229554 bytes, with SHA-256
+  5996e70bb5b843f5c41ab1046406c7778cdbd4ae2b3cff05af2b3ef299e84fdc.
   See BUILD.md for the reproducible build.
 title: "Replay supplement for What a glue moment bounds in linear Eliashberg theory"
 type: software

@@ -4,6 +4,8 @@ The same retarded interaction that drives pairing can also broaden the electroni
 
 ![Three theorem coefficients and their distinct moment scales. These are bounds, not measurements.](figures/coefficient-comparison.png)
 
+Figure: CC-BY-4.0 (see [LICENSE](LICENSE)).
+
 ## Scalar and coupled ceilings
 
 | Result | Conditions | Status and location |
@@ -26,13 +28,13 @@ The same retarded interaction that drives pairing can also broaden the electroni
 | :-- | :-- | :-- |
 | Logarithmically divergent projected Coulomb row | Reducible density response in jellium; all spins included; loss at opposite momenta equivalent or averaged; SI Coulomb convention; spherical Fermi surface with a forward cutoff. | Exact projected row; Coulomb sum-rule section |
 | Finite full-momentum stability bound | Bounded three-dimensional momentum ball with measure `d³k/(2π)³`; positive reflected branch, folded normal dominance, defined forms and PSD instantaneous subtraction. No claim on an unrestricted ultraviolet domain. | Sufficient conditional bound; Coulomb sum-rule section |
-| No cutoff-uniform onset ceiling at fixed projected bandwidth | On-shell single-plasmon potential in the spherical constant harmonic; fixed positive plasmon energy and centered, height-normalized DOS box of fixed positive half-width. The projected coupling and the retained instantaneous repulsion share a prefactor proportional to `log(2 k_F / δ)`, with Fermi wave number `k_F` and forward cutoff `δ`. At each fixed thermal energy at least `√12 E_p / (2π)`, where `E_p` is the plasmon energy, sufficiently large projected coupling gives instability. | Proved for projected family only; Proposition 8 |
+| No cutoff-uniform onset ceiling at fixed projected bandwidth | On-shell kernel `W(q,iν) = v(q) ν²/(E_p² + ν²)` in the spherical constant harmonic, where `q` is momentum transfer magnitude, `v(q)` is the bare Coulomb potential and `ν` is a bosonic Matsubara energy. Fixed plasmon energy `E_p > 0` and a centered, height-normalized DOS box of fixed positive half-width. The projected coupling and retained instantaneous repulsion share a prefactor proportional to `log(2 k_F / δ)`, with Fermi wave number `k_F` and forward cutoff `δ`. At each fixed thermal energy at least `√12 E_p / (2π)`, sufficiently large projected coupling gives instability. | Proved for projected family only; Proposition 8 |
 
 ## Source, replay, and license
 
 Research record: [What a glue moment bounds in linear Eliashberg theory](https://supermatics.io/research/universal-glue-pairing-ceiling).
 
-Repository manuscript: [`main.pdf`](main.pdf), 20 pages, 229,231 bytes. SHA-256: `469ec780bd0f1057f6ed02e35df8ba4050fd1bd9b57e7d54bd991922fda0c0e9`. This fingerprint identifies the repository copy, not the DOI deposit.
+Repository manuscript: [`main.pdf`](main.pdf), 20 pages, 229,554 bytes. SHA-256: `5996e70bb5b843f5c41ab1046406c7778cdbd4ae2b3cff05af2b3ef299e84fdc`. This fingerprint identifies the repository copy, not the DOI deposit.
 
 `main.tex` and `refs.bib` are the source for `main.pdf`. `RIGOR.md` and the five proof subdirectories give the analytic arguments and their scope. The paper is [10.5281/zenodo.24372930](https://doi.org/10.5281/zenodo.24372930), with [replay supplement 10.5281/zenodo.24372929](https://doi.org/10.5281/zenodo.24372929) and [source repository](https://github.com/SuperMatics-Inc/universal-glue-pairing-ceiling). The admitted shifted-fold PDF was `e6f6ab735e3999a720482d5bd639f4a75c3bc45d994e168a5cdcc8a9845be2ed`; release staging fills only its three publication macros. The sharp scalar result is imported from the finite-band companion [preprint](https://doi.org/10.5281/zenodo.24364879), with its own [supplement](https://doi.org/10.5281/zenodo.24364881).
 
@@ -98,6 +100,6 @@ printf 'PASS Tectonic (exit 0)\n'
 
 ## Licenses and provenance
 
-Replay code, finite Lean files and proof documentation are licensed under Apache-2.0. The manuscript source, bibliography and PDF are licensed under CC-BY-4.0. The license exceptions are stated in `LICENSE`.
+Replay code, finite Lean files, proof documentation and the [figure generator](figures/build_figures.py) are licensed under Apache-2.0. The manuscript source, bibliography, manuscript PDF and both [standalone figures](figures/) in PDF and PNG format are licensed under CC-BY-4.0. See [LICENSE](LICENSE) for the file list and license terms.
 
 AI agents generated proofs, certificates, code, and manuscript drafts and edits under D. Rens' direction and review.

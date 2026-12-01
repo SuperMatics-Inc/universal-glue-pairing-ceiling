@@ -21,4 +21,4 @@ sha256sum _readable/archive-build/main.pdf
 
 Use empty archive and build directories. `cmp` must exit 0. A Windows installation may substitute `D:/dev/tools/tectonic/tectonic.exe` for `tectonic`.
 
-Expected output: `main.pdf`, 20 pages, 229,231 bytes, SHA-256 `469ec780bd0f1057f6ed02e35df8ba4050fd1bd9b57e7d54bd991922fda0c0e9`. `MANIFEST.sha256` covers every committed file other than itself. See [README.md](README.md) for the separate replay commands.
+Expected output: `main.pdf`, 20 pages, 229,554 bytes, SHA-256 `5996e70bb5b843f5c41ab1046406c7778cdbd4ae2b3cff05af2b3ef299e84fdc`. `MANIFEST.sha256` covers every committed file other than itself. See [README.md](README.md) for the separate replay commands.
